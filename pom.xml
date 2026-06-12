@@ -12,7 +12,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <jqassistant.version>2.0.0</jqassistant.version>
+        <jqassistant.version>2.9.1</jqassistant.version>
     </properties>
 
     <build>
@@ -45,6 +45,37 @@
                 <configuration>
                     <failOnSeverity>MAJOR</failOnSeverity>
                 </configuration>
+            </plugin>
+
+            <!-- Asciidoctor Maven Plugin -->
+            <plugin>
+                <groupId>org.asciidoctor</groupId>
+                <artifactId>asciidoctor-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <executions>
+                    <execution>
+                        <id>generate-docs</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>process-asciidoc</goal>
+                        </goals>
+                        <configuration>
+                            <sourceDirectory>jqassistant</sourceDirectory>
+                            <outputDirectory>target/jqassistant/report/asciidoc</outputDirectory>
+                            <backend>html5</backend>
+                            <attributes>
+                                <jqassistant-report-path>${project.build.directory}/jqassistant/jqassistant-report.xml</jqassistant-report-path>
+                            </attributes>
+                        </configuration>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.jqassistant.tooling.asciidoctorj</groupId>
+                        <artifactId>jqassistant-asciidoctorj-extensions</artifactId>
+                        <version>1.1.0</version>
+                    </dependency>
+                </dependencies>
             </plugin>
         </plugins>
     </build>

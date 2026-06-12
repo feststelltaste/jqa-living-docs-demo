@@ -1,0 +1,63 @@
+<jqassistant-rules xmlns="http://schema.jqassistant.org/rule/v2.0">
+
+    <concept id="demo:ClassA">
+        <description>Find ClassA in the scanned classes</description>
+        <cypher><![CDATA[
+            MATCH (c:Class)
+            WHERE c.fqn = 'com.demo.ClassA'
+            RETURN c.name AS ClassName, c.fqn AS FQN
+        ]]></cypher>
+    </concept>
+
+    <concept id="demo:ClassB">
+        <description>Find ClassB in the scanned classes</description>
+        <cypher><![CDATA[
+            MATCH (c:Class)
+            WHERE c.fqn = 'com.demo.ClassB'
+            RETURN c.name AS ClassName, c.fqn AS FQN
+        ]]></cypher>
+    </concept>
+
+    <concept id="demo:Dependency">
+        <requiresConcept refId="demo:ClassA"/>
+        <requiresConcept refId="demo:ClassB"/>
+        <description>Find the dependency between ClassB and ClassA</description>
+        <cypher><![CDATA[
+            MATCH (b:Class{fqn: 'com.demo.ClassB'}), (a:Class{fqn: 'com.demo.ClassA'}),
+                  (b)-[d:DEPENDS_ON]->(a)
+            RETURN b.name AS Source, type(d) AS Dependency, a.name AS Target
+        ]]></cypher>
+    </concept>
+
+    <constraint id="demo:ClassBMustDependOnClassA" severity="minor">
+        <requiresConcept refId="demo:Dependency"/>
+        <description>Constraint: ClassB must have a dependency on ClassA</description>
+        <cypher><![CDATA[
+            MATCH (b:Class{name: 'ClassB'})
+            WHERE NOT (b)-[:DEPENDS_ON]->(:Class{name: 'ClassA'})
+            RETURN b.fqn AS FailingClass
+        ]]></cypher>
+    </constraint>
+
+    <concept id="demo:ClassDiagram">
+        <requiresConcept refId="demo:ClassA"/>
+        <requiresConcept refId="demo:ClassB"/>
+        <description>Creates a UML class diagram of ClassA and ClassB and their relationship dynamically.</description>
+        <cypher><![CDATA[
+            MATCH (c:Class)
+            WHERE c.fqn IN ['com.demo.ClassA', 'com.demo.ClassB']
+            OPTIONAL MATCH (c)-[dec:DECLARES]->(m:Member)
+            RETURN c, dec, m
+        ]]></cypher>
+        <report type="plantuml-class-diagram"/>
+    </concept>
+
+    <group id="default">
+        <includeConcept refId="demo:ClassA"/>
+        <includeConcept refId="demo:ClassB"/>
+        <includeConcept refId="demo:Dependency"/>
+        <includeConcept refId="demo:ClassDiagram"/>
+        <includeConstraint refId="demo:ClassBMustDependOnClassA"/>
+    </group>
+
+</jqassistant-rules>

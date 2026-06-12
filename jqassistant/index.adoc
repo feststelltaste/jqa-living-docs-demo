@@ -1,71 +1,15 @@
 = jQAssistant Java Demo Report
 
-This is a living documentation demonstrating jQAssistant with Java and AsciiDoc rules.
+This is a living documentation demonstrating jQAssistant with Java and XML rules rendered via AsciidoctorJ extensions.
 
-[[demo:ClassA]]
-[role=concept]
-.Find ClassA in the scanned classes
-[source,cypher]
-----
-MATCH (c:Class)
-WHERE c.fqn = 'com.demo.ClassA'
-RETURN c.name AS ClassName, c.fqn AS FQN
-----
-
-[[demo:ClassB]]
-[role=concept]
-.Find ClassB in the scanned classes
-[source,cypher]
-----
-MATCH (c:Class)
-WHERE c.fqn = 'com.demo.ClassB'
-RETURN c.name AS ClassName, c.fqn AS FQN
-----
-
-[[demo:Dependency]]
-[role=concept, requiresConcepts="demo:ClassA,demo:ClassB"]
-.Find the dependency between ClassB and ClassA
-[source,cypher]
-----
-MATCH (b:Class{fqn: 'com.demo.ClassB'}), (a:Class{fqn: 'com.demo.ClassA'}),
-      (b)-[d:DEPENDS_ON]->(a)
-RETURN b.name AS Source, type(d) AS Dependency, a.name AS Target
-----
-
-[[demo:ClassBMustDependOnClassA]]
-[role=constraint, severity=minor, requiresConcepts="demo:Dependency"]
-.Constraint: ClassB must have a dependency on ClassA
-[source,cypher]
-----
-MATCH (b:Class{name: 'ClassB'})
-WHERE NOT (b)-[:DEPENDS_ON]->(:Class{name: 'ClassA'})
-RETURN b.fqn AS FailingClass
-----
-
-[[demo:ClassDiagram]]
-[source,cypher,role=concept,requiresConcepts="demo:ClassA,demo:ClassB",reportType="plantuml-class-diagram"]
-.Creates a UML class diagram of ClassA and ClassB and their relationship dynamically.
-----
-MATCH (c:Class)
-WHERE c.fqn IN ['com.demo.ClassA', 'com.demo.ClassB']
-OPTIONAL MATCH (c)-[dec:DECLARES]->(m:Member)
-RETURN c, dec, m
-----
-
-[[default]]
-[role=group, includesConcepts="demo:ClassA,demo:ClassB,demo:Dependency,demo:ClassDiagram", includesConstraints="demo:ClassBMustDependOnClassA"]
-== Default Rule Group
-
-This is the default rule group.
-
-    == Analysis Summary
+== Analysis Summary
 
 Below is the summary of all executed concepts and constraints.
 
-include::jQA:Summary[]
+include::jQAssistant:Summary[]
 
 == Rule Execution Details
 
 Below are the detailed results of the executed rules.
 
-include::jQA:Rules[]
+include::jQAssistant:Rules[leveloffset=+2]
