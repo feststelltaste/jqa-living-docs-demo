@@ -1,0 +1,88 @@
+= jQAssistant Java Demo Report
+
+This is a living documentation demonstrating jQAssistant with Java and AsciiDoc rules.
+
+[[demo:ClassA]]
+[role=concept]
+.Find ClassA in the scanned classes
+[source,cypher]
+----
+MATCH (c:Class)
+WHERE c.fqn = 'com.demo.ClassA'
+RETURN c.name AS ClassName, c.fqn AS FQN
+----
+
+[[demo:ClassB]]
+[role=concept]
+.Find ClassB in the scanned classes
+[source,cypher]
+----
+MATCH (c:Class)
+WHERE c.fqn = 'com.demo.ClassB'
+RETURN c.name AS ClassName, c.fqn AS FQN
+----
+
+[[demo:Dependency]]
+[role=concept, requiresConcepts="demo:ClassA,demo:ClassB"]
+.Find the dependency between ClassB and ClassA
+[source,cypher]
+----
+MATCH (b:Class{fqn: 'com.demo.ClassB'}), (a:Class{fqn: 'com.demo.ClassA'}),
+      (b)-[d:DEPENDS_ON]->(a)
+RETURN b.name AS Source, type(d) AS Dependency, a.name AS Target
+----
+
+[[demo:ClassBMustDependOnClassA]]
+[role=constraint, severity=minor, requiresConcepts="demo:Dependency"]
+.Constraint: ClassB must have a dependency on ClassA
+[source,cypher]
+----
+MATCH (b:Class{name: 'ClassB'})
+WHERE NOT (b)-[:DEPENDS_ON]->(:Class{name: 'ClassA'})
+RETURN b.fqn AS FailingClass
+----
+
+[[default]]
+[role=group, includesConcepts="demo:ClassA,demo:ClassB,demo:Dependency", includesConstraints="demo:ClassBMustDependOnClassA"]
+== Default Rule Group
+
+This is the default rule group.
+
+== Class Diagram
+
+Below is a UML class diagram illustrating the relationship between the two classes.
+
+[plantuml, class-diagram, png]
+----
+@startuml
+skinparam class {
+    BackgroundColor White
+    ArrowColor #268bd2
+    BorderColor #268bd2
+}
+
+class com.demo.ClassB {
+    - classA : ClassA
+    + ClassB(classA : ClassA)
+    + doWork() : void
+}
+
+class com.demo.ClassA {
+    + doSomething() : void
+}
+
+com.demo.ClassB --> com.demo.ClassA : DEPENDS_ON
+@enduml
+----
+
+== Analysis Summary
+
+Below is the summary of all executed concepts and constraints.
+
+include::jQA:Summary[]
+
+== Rule Execution Details
+
+Below are the detailed results of the executed rules.
+
+include::jQA:Rules[]

@@ -1,0 +1,29 @@
+# Ignore Maven build output, except jQAssistant reports
+target/*
+!target/jqassistant/
+target/jqassistant/*
+!target/jqassistant/report/
+
+# jQAssistant local cache/store files (do NOT commit the Neo4j database store)
+target/jqassistant/store/
+
+# IDE directories and files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+.recommenders/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Asciidoctor local cache
+.asciidoctor/
