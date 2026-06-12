@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <testsuite name="jqassistant.Group_default" tests="5" failures="0" errors="0" time="0.0">
-    <testcase name="Concept_demo_Dependency" time="0.0" classname="jqassistant.Group_default"/>
-    <testcase name="Concept_demo_ClassDiagram" time="0.0" classname="jqassistant.Group_default"/>
     <testcase name="Concept_demo_ClassB" time="0.0" classname="jqassistant.Group_default"/>
     <testcase name="Concept_demo_ClassA" time="0.0" classname="jqassistant.Group_default"/>
     <testcase name="Constraint_demo_ClassBMustDependOnClassA" time="0.0" classname="jqassistant.Group_default"/>
+    <testcase name="Concept_demo_ClassDiagram" time="0.0" classname="jqassistant.Group_default"/>
+    <testcase name="Concept_demo_Dependency" time="0.0" classname="jqassistant.Group_default"/>
 </testsuite>

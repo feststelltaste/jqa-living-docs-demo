@@ -1,4 +1,5 @@
 = jQAssistant Java Demo Report
+:doctype: book
 
 This is a living documentation demonstrating jQAssistant with Java and XML rules rendered via AsciidoctorJ extensions.
 
@@ -8,8 +9,40 @@ Below is the summary of all executed concepts and constraints.
 
 include::jQAssistant:Summary[]
 
-== Rule Execution Details
+== Domain Model
 
-Below are the detailed results of the executed rules.
+In this section, we document the core domain classes of our demonstration project. We scan the codebase to verify their existence and track their package structures.
 
-include::jQAssistant:Rules[leveloffset=+2]
+=== Class A
+
+`ClassA` is a helper utility class that performs internal business logic. It has no external dependencies.
+
+include::jQAssistant:Rules[concepts="demo:ClassA", leveloffset=+3]
+
+=== Class B
+
+`ClassB` coordinates the higher-level workflow. To perform its work, it depends on `ClassA` via dependency injection.
+
+include::jQAssistant:Rules[concepts="demo:ClassB", leveloffset=+3]
+
+== Architectural Constraints
+
+To maintain a clean codebase structure, we enforce architectural rules. In this demo, we verify the dependencies between our classes.
+
+=== Dependency Verification
+
+We trace the relationship between `ClassB` and `ClassA` using the following concept:
+
+include::jQAssistant:Rules[concepts="demo:Dependency", leveloffset=+3]
+
+=== Constraint: Dependency Rules
+
+We enforce that `ClassB` must depend on `ClassA`. If this dependency is missing, the build will fail.
+
+include::jQAssistant:Rules[constraints="demo:ClassBMustDependOnClassA", leveloffset=+3]
+
+== Visual Architecture Diagram
+
+Below is the dynamically rendered class diagram of the system's current layout, generated directly from the scanned Java code structure.
+
+include::jQAssistant:Rules[concepts="demo:ClassDiagram", leveloffset=+2]
