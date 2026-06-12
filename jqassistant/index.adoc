@@ -42,40 +42,23 @@ WHERE NOT (b)-[:DEPENDS_ON]->(:Class{name: 'ClassA'})
 RETURN b.fqn AS FailingClass
 ----
 
+[[demo:ClassDiagram]]
+[source,cypher,role=concept,requiresConcepts="demo:ClassA,demo:ClassB",reportType="plantuml-class-diagram"]
+.Creates a UML class diagram of ClassA and ClassB and their relationship dynamically.
+----
+MATCH (c:Class)
+WHERE c.fqn IN ['com.demo.ClassA', 'com.demo.ClassB']
+OPTIONAL MATCH (c)-[dec:DECLARES]->(m:Member)
+RETURN c, dec, m
+----
+
 [[default]]
-[role=group, includesConcepts="demo:ClassA,demo:ClassB,demo:Dependency", includesConstraints="demo:ClassBMustDependOnClassA"]
+[role=group, includesConcepts="demo:ClassA,demo:ClassB,demo:Dependency,demo:ClassDiagram", includesConstraints="demo:ClassBMustDependOnClassA"]
 == Default Rule Group
 
 This is the default rule group.
 
-== Class Diagram
-
-Below is a UML class diagram illustrating the relationship between the two classes.
-
-[plantuml, class-diagram, png]
-----
-@startuml
-skinparam class {
-    BackgroundColor White
-    ArrowColor #268bd2
-    BorderColor #268bd2
-}
-
-class com.demo.ClassB {
-    - classA : ClassA
-    + ClassB(classA : ClassA)
-    + doWork() : void
-}
-
-class com.demo.ClassA {
-    + doSomething() : void
-}
-
-com.demo.ClassB --> com.demo.ClassA : DEPENDS_ON
-@enduml
-----
-
-== Analysis Summary
+    == Analysis Summary
 
 Below is the summary of all executed concepts and constraints.
 

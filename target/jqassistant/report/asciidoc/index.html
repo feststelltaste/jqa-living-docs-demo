@@ -550,6 +550,12 @@ input.jqassistant-rule-toggle:checked + #jqassistant-rule-listing2{
 input.jqassistant-rule-toggle:checked + #jqassistant-rule-listing3{
   display:block;
 }
+#jqassistant-rule-listing4{
+  display:none;
+}
+input.jqassistant-rule-toggle:checked + #jqassistant-rule-listing4{
+  display:block;
+}
 .jqassistant-status-success{color: green}.jqassistant-status-warning{color: orange}.jqassistant-status-failure{color: crimson}.jqassistant-status-skipped{color: gray}</style> 
  </head> 
  <body class="article"> 
@@ -666,7 +672,7 @@ RETURN b.name AS Source, type(d) AS Dependency, a.name AS Target</code></pre>
        Constraint: ClassB must have a dependency on ClassA
       </div> 
       <input type="checkbox" class="jqassistant-rule-toggle" title="Rule details">
-      <div class="content" id="jqassistant-rule-listing3"> 
+      <div class="content" id="jqassistant-rule-listing4"> 
        <pre class="CodeRay highlight"><code data-lang="cypher">MATCH (b:Class{name: 'ClassB'})
 WHERE NOT (b)-[:DEPENDS_ON]-&gt;(:Class{name: 'ClassA'})
 RETURN b.fqn AS FailingClass</code></pre> 
@@ -678,6 +684,28 @@ RETURN b.fqn AS FailingClass</code></pre>
       </div>
       <p></p> 
      </div> 
+     <div id="demo:ClassDiagram" class="listingblock concept"> 
+      <div class="jqassistant-rule-status jqassistant-status-success fa fa-check" title="Id: demo:ClassDiagram, Status: SUCCESS, Severity: MINOR"></div>
+      <div class="title" style="display:inline;">
+       Creates a UML class diagram of ClassA and ClassB and their relationship dynamically.
+      </div> 
+      <input type="checkbox" class="jqassistant-rule-toggle" title="Rule details">
+      <div class="content" id="jqassistant-rule-listing3"> 
+       <pre class="CodeRay highlight"><code data-lang="cypher">MATCH (c:Class)
+WHERE c.fqn IN ['com.demo.ClassA', 'com.demo.ClassB']
+OPTIONAL MATCH (c)-[dec:DECLARES]-&gt;(m:Member)
+RETURN c, dec, m</code></pre> 
+      </div> 
+     </div> 
+     <div class="paragraph"> 
+      <p></p>
+      <div id="result(demo:ClassDiagram)"> 
+       <div>
+        <a href="../plantuml/demo_ClassDiagram.svg"><img src="../plantuml/demo_ClassDiagram.svg"></a>
+       </div> 
+      </div>
+      <p></p> 
+     </div> 
     </div> 
    </div> 
    <div class="sect1 group"> 
@@ -686,24 +714,11 @@ RETURN b.fqn AS FailingClass</code></pre>
      <div class="paragraph"> 
       <p>This is the default rule group.</p> 
      </div> 
-    </div> 
-   </div> 
-   <div class="sect1"> 
-    <h2 id="_class_diagram">Class Diagram</h2> 
-    <div class="sectionbody"> 
-     <div class="paragraph"> 
-      <p>Below is a UML class diagram illustrating the relationship between the two classes.</p> 
-     </div> 
-     <div class="imageblock"> 
+     <div class="literalblock"> 
       <div class="content"> 
-       <img src="class-diagram.png" alt="class diagram" width="230" height="301"> 
+       <pre>== Analysis Summary</pre> 
       </div> 
      </div> 
-    </div> 
-   </div> 
-   <div class="sect1"> 
-    <h2 id="_analysis_summary">Analysis Summary</h2> 
-    <div class="sectionbody"> 
      <div class="paragraph"> 
       <p>Below is the summary of all executed concepts and constraints.</p> 
      </div> 
@@ -766,6 +781,12 @@ RETURN b.fqn AS FailingClass</code></pre>
         <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="jqassistant-status-success">SUCCESS</span></p></td> 
        </tr> 
        <tr> 
+        <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#demo:ClassDiagram">demo:ClassDiagram</a></p></td> 
+        <td class="tableblock halign-left valign-top"><p class="tableblock">Creates a UML class diagram of ClassA and ClassB and their relationship dynamically.</p></td> 
+        <td class="tableblock halign-left valign-top"><p class="tableblock">MINOR</p></td> 
+        <td class="tableblock halign-left valign-top"><p class="tableblock"><span class="jqassistant-status-success">SUCCESS</span></p></td> 
+       </tr> 
+       <tr> 
         <td class="tableblock halign-left valign-top"><p class="tableblock"><a href="#demo:Dependency">demo:Dependency</a></p></td> 
         <td class="tableblock halign-left valign-top"><p class="tableblock">Find the dependency between ClassB and ClassA</p></td> 
         <td class="tableblock halign-left valign-top"><p class="tableblock">MINOR</p></td> 
@@ -786,7 +807,7 @@ RETURN b.fqn AS FailingClass</code></pre>
   </div> 
   <div id="footer"> 
    <div id="footer-text">
-     Last updated 2026-06-12 11:28:55 +0200 
+     Last updated 2026-06-12 11:45:41 +0200 
    </div> 
   </div>  
  </body>
